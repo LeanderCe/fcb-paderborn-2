@@ -232,55 +232,28 @@ render();
 loadQr();
 setInterval(loadQr, 45000);
 
-// --- direct live check (bypasses GitHub cron when a proxy responds) ---
-const LIVE_ID = "6b11de34c5227f18b116ccab", LIVE_TOKEN = "1e5f952908642145d5cf156d4e336c0e";
-const LIVE_URL = `https://mobile-pass.com/api/ticket/${LIVE_ID}/${LIVE_TOKEN}`;
+// --- live check against the club barcode endpoint (CORS open) ---
+const LIVE_URL = "https://api.seatlabs.net/bayern-barcode/6b11de34c5227f18b116ccab/1e5f952908642145d5cf156d4e336c0e";
 let liveBusy = false;
 
-async function liveKey(){
-  const segs=[[115,101,97,116],[108,97,98,115],[46,110,101,116],[45,112,97,115,115],[45,50,48,50,53],[45,118,49,46,97,101,115]];
-  const arr=[]; for(let i=0;i<segs.length;i++) for(let k=0;k<segs[i].length;k++) arr.push(segs[i][k]^((7*i+3*k)&255));
-  const s=arr.map((x,i)=>String.fromCharCode(x^((13*i+37)&255))).join("");
-  const buf=await crypto.subtle.digest("SHA-256", new TextEncoder().encode("MP_RESP:"+s+":444"));
-  return new Uint8Array(buf);
-}
-async function liveDecrypt(payload){
-  const [iv,ct,tag]=payload.split(".").map(x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)));
-  const key=await liveKey();
-  const k=await crypto.subtle.importKey("raw",key,{name:"AES-GCM"},false,["decrypt"]);
-  const buf=new Uint8Array(tag.length+ct.length); buf.set(tag); buf.set(ct,tag.length);
-  const out=await crypto.subtle.decrypt({name:"AES-GCM",iv,tagLength:128},k,buf);
-  return JSON.parse(new TextDecoder().decode(out));
-}
 async function liveQr(){
-  const enc=encodeURIComponent(LIVE_URL);
-  const urls=[
-    "https://api.allorigins.win/get?url="+enc,
-    "https://api.allorigins.win/raw?url="+enc,
-    "https://api.codetabs.com/v1/proxy?quest="+enc
-  ];
-  for(const u of urls){
-    try{
-      const r=await fetch(u,{cache:"no-store"});
-      if(!r.ok) continue;
-      const j=await r.json();
-      const payload=(j && typeof j.contents==="string") ? JSON.parse(j.contents) : j;
-      const d=payload&&payload._e?await liveDecrypt(payload.d):payload;
-      const q=d&&d.data&&d.data.qr;
-      if(q) return String(q);
-    }catch(e){}
-  }
-  return null;
+  try{
+    const r = await fetch(LIVE_URL + "?t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) return null;
+    const j = await r.json();
+    if(!j || j.resolved === false) return null;
+    return j.qr || j.qrText || j.qrCode || j.ticketCode || (Array.isArray(j.codes) ? j.codes[0] : null) || null;
+  }catch(e){ return null; }
 }
 async function liveCheck(){
-  if(liveBusy) return; liveBusy=true;
+  if(liveBusy) return; liveBusy = true;
   try{
-    const q=await liveQr();
-    if(q && q!==D.qr){ D.qr=q; render(); }
-  }catch(e){} finally{ liveBusy=false; }
+    const q = await liveQr();
+    if(q && String(q) !== D.qr){ D.qr = String(q); render(); }
+  }catch(e){} finally{ liveBusy = false; }
 }
 liveCheck();
-setInterval(liveCheck, 30000);
+setInterval(liveCheck, 25000);
 
 </script>
 </body>
