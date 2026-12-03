@@ -1,0 +1,34 @@
+name: update-qr
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-qr
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch ticket QR
+        run: node update.mjs
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain site/qr.txt)" ]; then
+            git config user.name "qr-bot"
+            git config user.email "qr-bot@users.noreply.github.com"
+            git add site/qr.txt
+            git commit -m "Update QR code"
+            git push
+          else
+            echo "No change"
+          fi

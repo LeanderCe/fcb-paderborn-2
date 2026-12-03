@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#E2062A">
+<meta name="robots" content="noindex,nofollow">
+<title>FC Bayern München – SC Paderborn</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{font-family:-apple-system,'Helvetica Neue','Segoe UI',Roboto,Arial,sans-serif;color:#111}
+  .wrap{background:#fff;min-height:100vh;max-width:480px;margin:0 auto;position:relative;padding-bottom:40px}
+  .topbar{background:#fff;padding-top:env(safe-area-inset-top,18px)}
+  .topbar>div{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+  .infodot{width:30px;height:30px;border-radius:50%;outline:1.7px solid #111;outline-offset:-1.7px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic;font-size:17px;color:#111}
+  .ticket{margin:10px 16px 0;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#6d0a1c 0%,#9c1023 44%,#cf1229 74%,#e40a2b 100%)}
+  .qrbox{height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .qrframe{position:relative;width:232px;height:232px;display:flex;align-items:center;justify-content:center}
+  .qrframe svg.frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 0 5px rgba(234,51,59,.9))}
+  .qrpad{background:#fff;padding:13px;border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.35);position:relative}
+  .qrpad .qrcode{width:186px;height:186px;display:block}
+  .qrpad .qrcode img,.qrpad .qrcode canvas{width:186px!important;height:186px!important;display:block}
+  .waiting{color:rgba(255,255,255,.5);font-size:14px;font-weight:500;letter-spacing:.3px;text-align:center;line-height:1.5}
+  .perf{position:relative;height:0}
+  .perf .dashes{position:absolute;top:0;left:12px;right:12px;height:3px;transform:translateY(-50%);background-image:repeating-linear-gradient(to right,#fff 0 10px,transparent 10px 18px)}
+  .perf .notch{position:absolute;top:0;width:26px;height:26px;border-radius:50%;background:#fff;transform:translateY(-50%)}
+  .perf .notch.l{left:-13px}
+  .perf .notch.r{right:-13px}
+  .perf .badge{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:11px;width:66px;height:42px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .perf .badge img{height:30px;width:auto;object-fit:contain}
+  .ticketfoot{padding:30px 16px 26px}
+  .datestr{text-align:center;font-size:15px;color:#e6e8ea;margin-bottom:18px}
+  .teams{display:flex;align-items:center;justify-content:space-between}
+  .teams img{width:72px;height:72px;object-fit:contain}
+  .teamnames{text-align:center;flex:1;padding:0 6px;color:#fff}
+  .teamnames .h{font-size:27px;font-weight:800;line-height:1.05;letter-spacing:.3px}
+  .teamnames .a{font-size:22px;font-weight:400;line-height:1.2;letter-spacing:1.5px}
+  .details{padding:26px 22px 0}
+  .row{display:flex;align-items:flex-start;gap:16px}
+  .icon{width:54px;flex:0 0 54px;display:flex;justify-content:center}
+  .icon svg{width:38px;height:38px;fill:#111}
+  .lbl{font-size:15px;color:#6b7280;font-weight:400}
+  .val{font-size:22px;color:#111;font-weight:800;margin-top:1px}
+  .divider{width:2px;height:30px;margin-left:26px;margin-top:3px;margin-bottom:3px;background-image:repeating-linear-gradient(#111 0 5px,transparent 5px 9px)}
+  .brow{display:flex;gap:46px}
+  .bigcat{font-size:24px;color:#111;font-weight:800;margin-top:12px}
+  .actions{padding:22px 22px 0}
+  .actions .stack{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+  .btn{border-radius:8px;padding:16px;text-align:center;font-size:15px;font-weight:700;color:#E2062A;text-decoration:none;display:block;background:#fff}
+  .btn.red{background:#E2062A;color:#fff;font-size:16px;font-weight:400}
+  .sponsors{display:flex;gap:16px;margin-bottom:34px}
+  .sponsors>div{flex:1;border-radius:12px;height:104px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .sponsors .p{background:#0c2140}
+  .sponsors .t{background:#e20074}
+  .sponsors img{max-width:82%;max-height:80%;object-fit:contain}
+  .sponsors .t img{max-width:55%;max-height:58%}
+  h2{font-size:26px;font-weight:800;letter-spacing:.4px;margin-bottom:16px;color:#111}
+  h2.further{margin:38px 0 18px}
+  .inforow{display:flex;padding:9px 0}
+  .inforow .k{flex:0 0 150px;color:#6b7280;font-size:16px}
+  .inforow .v{flex:1;color:#111;font-size:16px;font-weight:700}
+  .infocard{background:#fff;border-radius:14px;padding:18px 20px;display:flex;gap:18px;align-items:center;margin-bottom:16px}
+  .infocard .ic{flex:0 0 40px;display:flex;align-items:center;justify-content:center}
+  .infocard .ic svg{width:38px;height:38px;fill:none;stroke:#111;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .infocard .ttl{font-size:20px;font-weight:700;margin-bottom:7px;color:#111}
+  .infocard .txt{font-size:16px;color:#4b5563;line-height:1.45}
+  .infocard .lnk{font-size:16px;color:#2f6bff;margin-top:12px}
+  .help{text-align:center;color:#2f6bff;font-size:17px;margin:24px 0 12px}
+  @keyframes bayernDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="qrcode.min.js"></script>
+<script>
+const D = {
+  homeTeam: "FC Bayern",
+  awayTeam: "Paderborn",
+  startIso: "2026-12-04T19:30:00Z",
+  competition: "Bundesliga 2026/27",
+  matchType: "League",
+  venue: "Allianz Arena",
+  sector: "Eingang Süd | Nord",
+  core: "Kern D - G",
+  block: "Stehplatz Südkurve",
+  row: "",
+  seat: "",
+  blockCategory: "Südkurve Unterrang Stehplatz",
+  blockCategoryFull: "Südkurve Unterrang Stehplatz",
+  priceCategoryName: "full price",
+  priceLevel: "Kategorie 5",
+  ticketTypeName: "Zweitmarkt",
+  owner: "Marie Witt",
+  seasonName: "Bundesliga 2026/27",
+  eventName: "FC Bayern München - SC Paderborn",
+  venue3dUrl: "https://fcbayern.com/arena3d/?block=114",
+  homeLogo: "https://mobile-pass.com/api/file/6b11de34c5227f18b116cca5/1121fb09b380a9d8ede089ee110b3868",
+  awayLogo: "https://mobile-pass.com/api/file/6b11de34c5227f18b116cca7/08af14deabc358d423b880628275daf5",
+  seasonLogo: "https://mobile-pass.com/api/file/6b11de34c5227f18b116cca9/f7ce2347f6d3cc1ff2d284215835369e",
+  qr: ""
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const p2 = n => String(n).padStart(2, "0");
+
+function infoIcon(paths){
+  return `<svg viewBox="0 0 24 24">${paths}</svg>`;
+}
+
+const ICONS = {
+  sector: `<path d="M15.551,1.683L29.665,12.908C30.043,13.209 30.106,13.76 29.806,14.138C29.505,14.516 28.954,14.578 28.576,14.277L25.841,12.101V26.122C25.84,27.484 24.737,28.59 23.375,28.594L19.859,28.602C18.492,28.605 17.382,27.498 17.381,26.13V19.331C17.381,18.931 17.056,18.607 16.656,18.608L13.27,18.617C12.872,18.618 12.549,18.942 12.548,19.34V26.117C12.548,27.482 11.442,28.59 10.076,28.59H6.626C5.26,28.59 4.153,27.482 4.152,26.117V12.107L1.419,14.279C1.041,14.579 0.491,14.515 0.19,14.137C-0.11,13.759 -0.048,13.208 0.33,12.908L14.462,1.683L15.007,1.25L15.551,1.683ZM5.903,10.715V26.117C5.903,26.516 6.227,26.839 6.626,26.84H10.076C10.475,26.839 10.799,26.516 10.799,26.117V19.34C10.799,17.977 11.902,16.872 13.265,16.868L16.653,16.859C18.018,16.856 19.13,17.963 19.131,19.331V26.13C19.131,26.53 19.456,26.854 19.856,26.853L23.37,26.843C23.768,26.842 24.091,26.52 24.091,26.122V10.71L15.005,3.485L5.903,10.715Z"/>`,
+  core: `<path d="M13.5,0.25C20.339,0.25 25.987,5.336 26.875,11.932H25.11C24.236,6.306 19.371,2.001 13.5,2.001C7.011,2.001 1.751,7.261 1.75,13.75C1.751,19.731 6.219,24.661 12,25.398V13.25C12,12.559 12.559,12 13.25,12H28.75L28.877,12.006C29.507,12.069 30,12.602 30,13.25V17.5L29.983,18.143C29.659,24.534 24.534,29.659 18.143,29.983L17.5,30H13.25L13.121,29.993C12.533,29.933 12.065,29.465 12.006,28.877L12,28.75V27.163C5.25,26.417 0,20.698 0,13.75C0,6.294 6.044,0.25 13.5,0.25ZM13.75,28.25H17.5C23.437,28.249 28.249,23.437 28.25,17.5V13.75H13.75V28.25Z"/>`,
+  seat: `<path fill-rule="evenodd" clip-rule="evenodd" d="M8.333,5C10.953,5 13.077,7.124 13.077,9.744V13.38C14.131,13.475 14.957,14.359 14.957,15.438C14.957,17.225 13.508,18.676 11.72,18.676H8.205V22.565C8.205,22.777 8.378,22.948 8.59,22.948H21.41C21.622,22.948 21.795,22.777 21.795,22.565V18.676H18.28C16.492,18.676 15.043,17.225 15.043,15.438C15.043,14.359 15.869,13.475 16.923,13.38V9.744C16.923,7.124 19.047,5 21.667,5H23.376C25.996,5 28.119,7.124 28.119,9.744V13.38C29.173,13.474 30,14.359 30,15.438C30,17.225 28.551,18.676 26.763,18.676H23.59V22.565C23.59,23.768 22.614,24.744 21.41,24.744H8.59C7.386,24.744 6.41,23.768 6.41,22.565V18.676H3.237C1.45,18.676 0,17.225 0,15.438C0,14.359 0.827,13.474 1.881,13.38V9.744C1.881,7.124 4.004,5 6.624,5H8.333ZM2.067,15.165C1.917,15.165 1.795,15.287 1.795,15.438C1.795,16.234 2.441,16.88 3.237,16.88H11.72C12.516,16.88 13.162,16.234 13.162,15.438C13.162,15.287 13.041,15.165 12.891,15.165H2.067ZM17.109,15.165C16.959,15.165 16.838,15.287 16.838,15.438C16.838,16.234 17.484,16.88 18.28,16.88H26.763C27.559,16.88 28.204,16.234 28.204,15.438C28.204,15.287 28.083,15.165 27.933,15.165H17.109ZM6.624,6.795C4.996,6.795 3.676,8.116 3.676,9.744V13.371H11.281V9.744C11.281,8.116 9.962,6.795 8.333,6.795H6.624ZM21.667,6.795C20.038,6.795 18.719,8.116 18.719,9.744V13.371H26.324V9.744C26.324,8.116 25.004,6.795 23.376,6.795H21.667Z"/>`
+};
+
+function infoCard(title, text, paths, link){
+  return `<div class="infocard"><div class="ic">${infoIcon(paths)}</div><div>
+    <div class="ttl">${title}</div><div class="txt">${text}</div><div class="lnk">${link}</div></div></div>`;
+}
+
+const CARD_ICONS = {
+  directions: `<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-5l2-4h11l3 4v5h-2M7 17h8"/>`,
+  access: `<circle cx="12" cy="12" r="9"/><path d="M12 7l3.5 2.5-1.3 4h-4.4L8.5 9.5z"/>`,
+  luggage: `<path d="M6 8h12v12H6z"/><path d="M9 8V5h6v3"/>`,
+  tickets: `<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 7v10"/>`,
+  matchday: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 9v6M17 9v6"/>`,
+  rules: `<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3 2.2-1.1 3.6h-3.8L9 9.7z"/>`
+};
+
+function render(){
+  const l = D.startIso ? new Date(D.startIso) : null;
+  const valid = l && !isNaN(l);
+  const dateStr = valid ? `${p2(l.getDate())}.${p2(l.getMonth()+1)}.${l.getFullYear()}` : "";
+  const timeStr = valid ? `${p2(l.getHours())}:${p2(l.getMinutes())} o'clock` : "";
+  const uefa = /uefa|champions/i.test(`${D.competition} ${D.matchType}`);
+  const comp = uefa ? "Champions League" : D.matchType;
+  const meta = [dateStr, timeStr, comp, D.venue].filter(Boolean).join(" | ");
+  const sponsors = ["Heineken","Mastercard","Justit","cryptocom","Lays","FedEx","Qatarairways","PS5","dazn","LigaDeCampeones","Followscores"]
+    .map(n => `<img src="https://ddimbze3his09.cloudfront.net/patros/${n}.png" alt="">`).join("");
+
+  const qrBlock = D.qr ? `
+    <div class="qrframe">
+      <svg class="frame" width="220" height="220" viewBox="0 0 220 220" fill="none">
+        <path pathLength="100" d="M4 110 L4 200 Q4 216 20 216 L200 216 Q216 216 216 200 L216 110" stroke="#ea333b" stroke-width="5" stroke-linecap="round" stroke-dasharray="100 100" style="animation:bayernDraw 2s ease-in-out infinite alternate"/>
+        <path pathLength="100" d="M4 110 L4 20 Q4 4 20 4 L200 4 Q216 4 216 20 L216 110" stroke="#ea333b" stroke-width="5" stroke-linecap="round" stroke-dasharray="100 100" style="animation:bayernDraw 2s ease-in-out infinite alternate"/>
+      </svg>
+      <div class="qrpad"><div class="qrcode" id="qrcode"></div></div>
+    </div>` : `<span class="waiting">Entry code will appear<br>a few hours before kick-off</span>`;
+
+  document.getElementById("app").innerHTML = `
+    <div class="topbar"><div>
+      <svg width="16" height="26" viewBox="0 0 16 26" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L3 13l10 10"/></svg>
+      <span class="infodot">i</span>
+    </div></div>
+
+    <div class="ticket">
+      <div class="qrbox">${qrBlock}</div>
+      <div class="perf">
+        <div class="dashes"></div><div class="notch l"></div><div class="notch r"></div>
+        <div class="badge"><img src="${esc(D.seasonLogo)}" alt=""></div>
+      </div>
+      <div class="ticketfoot">
+        <div class="datestr">${esc(meta)}</div>
+        <div class="teams">
+          <img src="${esc(D.homeLogo)}" alt="">
+          <div class="teamnames"><div class="h">${esc((D.homeTeam||"FC BAYERN").toUpperCase())}</div><div class="a">${esc((D.awayTeam||"").toUpperCase())}</div></div>
+          <img src="${esc(D.awayLogo)}" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="details">
+      <div class="row"><div class="icon">${infoIcon(ICONS.sector)}</div><div><div class="lbl">Sector</div><div class="val">${esc(D.sector||"-")}</div></div></div>
+      <div class="divider"></div>
+      <div class="row"><div class="icon">${infoIcon(ICONS.core)}</div><div><div class="lbl">Core</div><div class="val">${esc(D.core||"-")}</div></div></div>
+      <div class="divider"></div>
+      <div class="row"><div class="icon">${infoIcon(ICONS.seat)}</div><div style="flex:1">
+        <div class="brow">
+          <div><div class="lbl">Block</div><div class="val">${esc(D.block||"-")}</div></div>
+          <div><div class="lbl">Row</div><div class="val">${esc(D.row||"-")}</div></div>
+          <div><div class="lbl">Seat</div><div class="val">${esc(D.seat||"-")}</div></div>
+        </div>
+        ${D.blockCategory ? `<div class="bigcat">${esc(D.blockCategory)}</div>` : ""}
+      </div></div>
+    </div>
+
+    <div class="actions"><div class="stack">
+      <div class="btn red">Forward</div>
+      <div class="btn">Release for secondary market</div>
+      <a class="btn" href="${esc(D.venue3dUrl)}" target="_blank" rel="noreferrer">Show seat in 3D arena</a>
+    </div>
+    ${uefa ? `<div style="margin-bottom:34px"><div style="background:linear-gradient(120deg,#0a1f9e 0%,#123ad6 55%,#1e4bf2 100%);border-radius:12px;height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:10px"><img src="https://ddimbze3his09.cloudfront.net/competicions/UEFA_Champions_League.png" style="height:70px;filter:brightness(0) invert(1)"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${sponsors}</div></div>`
+      : `<div class="sponsors"><div class="p"><img src="https://mobile-pass.com/paulaner.png" alt="Paulaner"></div><div class="t"><img src="https://mobile-pass.com/telekom.png" alt="Telekom"></div></div>`}
+    <h2>TICKET INFORMATIONS</h2>
+    <div class="inforow"><div class="k">Buyer</div><div class="v">${esc(D.owner||"-")}</div></div>
+    <div class="inforow"><div class="k">Season</div><div class="v">${esc(D.seasonName||"-")}</div></div>
+    <div class="inforow"><div class="k">Event</div><div class="v">${esc(D.eventName||"-")}</div></div>
+    <div class="inforow"><div class="k">Block Category</div><div class="v">${esc(D.blockCategoryFull||D.blockCategory||"-")}</div></div>
+    <div class="inforow"><div class="k">Price Category</div><div class="v">${esc(D.priceCategoryName||"-")}</div></div>
+    <div class="inforow"><div class="k">Price level</div><div class="v">${esc(D.priceLevel||"-")}</div></div>
+    <div class="inforow"><div class="k">Ticket type</div><div class="v">${esc(D.ticketTypeName||"-")}</div></div>
+    <h2 class="further">FURTHER INFORMATION</h2>
+    ${infoCard("Directions and Parking","All the information you need about getting there on game day, at a glance.",CARD_ICONS.directions,"All information here")}
+    ${infoCard("Access Control","Information about admission, young children, discounted tickets, and prohibited items.",CARD_ICONS.access,"All information")}
+    ${infoCard("Luggage storage","Everything you need to know about keeping your luggage safe.",CARD_ICONS.luggage,"All information here")}
+    ${infoCard("Tickets","Booking tickets at the last minute, the secondary market, and ticket inquiries.",CARD_ICONS.tickets,"All the information here")}
+    ${infoCard("Matchday","Everything you need to know about the Allianz Arena and match day.",CARD_ICONS.matchday,"All information here")}
+    ${infoCard("Stadium Regulations","An overview of important rules and guidelines.",CARD_ICONS.rules,"All the information here")}
+    <div class="help">Ticket help</div>
+    </div>`;
+
+  if (D.qr) drawQr(D.qr);
+}
+
+function drawQr(value){
+  const el = document.getElementById("qrcode");
+  if (!el || !window.QRCode) return;
+  el.innerHTML = "";
+  new QRCode(el, { text: String(value), width: 186, height: 186, correctLevel: QRCode.CorrectLevel.M });
+}
+
+async function loadQr(){
+  try {
+    const r = await fetch("qr.txt?t=" + Date.now(), { cache: "no-store" });
+    const t = (await r.text()).trim();
+    if (t && t !== D.qr) { D.qr = t; render(); }
+  } catch(e){}
+}
+
+render();
+loadQr();
+setInterval(loadQr, 45000);
+</script>
+</body>
+</html>
