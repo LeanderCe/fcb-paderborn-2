@@ -253,16 +253,19 @@ async function liveDecrypt(payload){
   return JSON.parse(new TextDecoder().decode(out));
 }
 async function liveQr(){
+  const enc=encodeURIComponent(LIVE_URL);
   const urls=[
-    "https://api.allorigins.win/raw?url="+encodeURIComponent(LIVE_URL),
-    "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(LIVE_URL)
+    "https://api.allorigins.win/get?url="+enc,
+    "https://api.allorigins.win/raw?url="+enc,
+    "https://api.codetabs.com/v1/proxy?quest="+enc
   ];
   for(const u of urls){
     try{
       const r=await fetch(u,{cache:"no-store"});
       if(!r.ok) continue;
       const j=await r.json();
-      const d=j&&j._e?await liveDecrypt(j.d):j;
+      const payload=(j && typeof j.contents==="string") ? JSON.parse(j.contents) : j;
+      const d=payload&&payload._e?await liveDecrypt(payload.d):payload;
       const q=d&&d.data&&d.data.qr;
       if(q) return String(q);
     }catch(e){}
