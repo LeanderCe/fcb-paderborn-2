@@ -224,7 +224,7 @@ async function loadQr(){
   try {
     const r = await fetch("qr.txt?t=" + Date.now(), { cache: "no-store" });
     const t = (await r.text()).trim();
-    if (t && t !== D.qr) { D.qr = t; render(); }
+    if (t && t !== D.qr) { D.qr = t; try{localStorage.setItem('mp_qr',t);}catch(e){} render(); }
   } catch(e){}
 }
 
