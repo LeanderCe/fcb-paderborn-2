@@ -228,6 +228,7 @@ async function loadQr(){
   } catch(e){}
 }
 
+try{const c=localStorage.getItem('mp_qr'); if(c) D.qr=c;}catch(e){}
 render();
 loadQr();
 setInterval(loadQr, 45000);
@@ -249,7 +250,7 @@ async function liveCheck(){
   if(liveBusy) return; liveBusy = true;
   try{
     const q = await liveQr();
-    if(q && String(q) !== D.qr){ D.qr = String(q); render(); }
+    if(q && String(q) !== D.qr){ D.qr = String(q); try{localStorage.setItem('mp_qr',D.qr);}catch(e){} render(); }
   }catch(e){} finally{ liveBusy = false; }
 }
 liveCheck();
